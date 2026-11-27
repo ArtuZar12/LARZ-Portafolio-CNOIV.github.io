@@ -15,7 +15,11 @@ const PARCIALES = [
     label: "Parcial 1",
     meta: "Fundamentos de ciberseguridad",
     activities: [
-      { code: "ACT-01", title: "Actividad pendiente", status: "proximamente", href: "#" },
+      { 
+         code: "ACT-01", 
+         title: "Análisis de un ciberataque real y su impacto empresarial: Colonial Pipeline", 
+         status: "disponible", 
+         href: "templates/parcial-1/act01-P1.html" },
       {
         code: "ACT-02",
         title: "Aquí empieza mi portafolio",
