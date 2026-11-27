@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Índice-Portafolio · Seguridad Informática</title>
+<meta name="description" content="Índice de las 18 actividades y proyectos que se revisarán — CNO IV, Seguridad Informática.">
+
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("portfolio-theme");
+      var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+  /* Estilos propios de la página de índice (heredan los colores del tema) */
+  .index-table-wrap {
+    overflow-x: auto;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 12px;
+  }
+  .index-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    min-width: 640px;
+  }
+  .index-table caption {
+    text-align: left;
+    padding: 0 0 0.75rem;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+  .index-table th,
+  .index-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .index-table thead th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+  .index-table tbody tr:last-child td { border-bottom: 0; }
+  .index-table .group-row th {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1rem;
+    background: color-mix(in srgb, currentColor 4%, transparent);
+  }
+  .index-table .col-num {
+    font-family: "JetBrains Mono", monospace;
+    opacity: 0.6;
+    width: 3rem;
+  }
+  .index-table .col-code {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .index-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .index-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+  }
+  .index-link:hover,
+  .index-link:focus-visible {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .index-link svg { width: 15px; height: 15px; }
+  .index-summary {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar" role="status" aria-label="Estado del sitio">
+  <div class="statusbar__inner">
+    <span class="statusbar__item"><span class="dot dot--live" aria-hidden="true"></span>ESTADO: EN LÍNEA</span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <span class="statusbar__item">ACCESO: PÚBLICO</span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <span class="statusbar__item">SSL: <span data-ssl-check>VERIFICANDO…</span></span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <span class="statusbar__item">MÓDULO: ÍNDICE-PORTAFOLIO</span>
+  </div>
+</div>
+
+<header class="site-header" id="inicio">
+  <div class="site-header__bar">
+    <a href="index.html#inicio" class="brand" target="_blank" rel="noopener">
+      <span class="brand__mark" aria-hidden="true">◈</span>
+      <span class="brand__text">
+        <span class="brand__name" data-student-name>Luis Arturo Rocha Zarazúa</span>
+        <span class="brand__alias">alias: <span data-student-alias>@larz</span></span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menú de navegación">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primaryNav">
+      <a href="index.html#inicio" target="_blank" rel="noopener">Inicio</a>
+      <a href="index.html#presentacion" target="_blank" rel="noopener">Portafolio</a>
+      <a href="index.html#perfil" target="_blank" rel="noopener">Perfil</a>
+      <a href="index.html#tecnico" target="_blank" rel="noopener">Ficha técnica</a>
+      <a href="index.html#parciales" target="_blank" rel="noopener">Parciales</a>
+      <a href="index.html#roadmap" target="_blank" rel="noopener">Road to Hall of Fame</a>
+      <a href="indice-portafolio.html" target="_blank" rel="noopener" aria-current="page">Índice-Portafolio</a>
+      <a href="index.html#contacto" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="site-header__meta">
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-item__label">Asignatura</span>
+        <span class="meta-item__value">CNO IV — Seguridad Informática</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-item__label">Institución</span>
+        <span class="meta-item__value">Universidad Politécnica de San Luis Potosí</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-item__label">Programa</span>
+        <span class="meta-item__value">Ing. en Tecnologías de la Información</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-item__label">Periodo</span>
+        <span class="meta-item__value">7mo Semestre</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="indice">
+    <div class="section__head">
+      <span class="eyebrow">Índice-Portafolio</span>
+      <h2>Índice de actividades que se revisarán</h2>
+      <p class="section__intro">
+        Relación de las 18 actividades y proyectos considerados para la
+        calificación final. Cada registro incluye el enlace a la actividad
+        publicada y la descarga de su evidencia en formato PDF.
+      </p>
+    </div>
+
+    <div class="index-table-wrap">
+      <table class="index-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-num">#</th>
+            <th scope="col">Clave</th>
+            <th scope="col">Actividad</th>
+            <th scope="col">Enlaces</th>
+          </tr>
+        </thead>
+        <tbody id="indexBody">
+          <!-- Se genera desde el arreglo INDICE (abajo) -->
+        </tbody>
+      </table>
+    </div>
+
+    <p class="index-summary" id="indexSummary"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-brand">
+      <span class="brand__mark" aria-hidden="true">◈</span>
+      <span>Luis Arturo Rocha Zarazúa</span>
+    </div>
+
+    <div class="footer-badges">
+      <span class="badge badge--secure">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4L15.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Conexión segura (HTTPS)
+      </span>
+      <span class="badge">CNO IV · Seguridad Informática</span>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="index.html#inicio" target="_blank" rel="noopener">Inicio</a>
+      <a href="index.html#parciales" target="_blank" rel="noopener">Parciales</a>
+      <a href="index.html#contacto" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+
+    <p class="footer-copy">© <span data-current-year>2026</span> — Portafolio académico. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   ÍNDICE DE ACTIVIDADES QUE SE REVISARÁN
+   - page: página HTML de la actividad
+   - pdf:  archivo de evidencia (los espacios y acentos se codifican automáticamente)
+   - fileLabel: texto del botón de descarga (opcional; por defecto "Descargar PDF")
+   ========================================================================== */
+const INDICE = [
+  {
+    parcial: "Parcial 1",
+    items: [
+      { code: "Act.01", title: "Análisis en grupo de un ciberataque real y su impacto empresarial.",
+        page: "templates/parcial-1/act01-P1.html", pdf: "assets/parcial-1/Equipo1-act01.pdf" },
+      { code: "Act.03", title: "No presiones Esc... todavía.",
+        page: "templates/parcial-1/act03-P1.html", pdf: "assets/parcial-1/LARZ Act03 WAP.pdf" },
+      { code: "Act.04", title: "Una página demasiado convincente.",
+        page: "templates/parcial-1/act04-P1.html", pdf: "assets/parcial-1/LARZ Act04 WAP.pdf" },
+      { code: "PR01", title: "De la teoría a la práctica: walkthrough en acción (guía y video).",
+        page: "templates/parcial-1/PR-P1.html", pdf: "assets/parcial-1/LARZ PR1 WAP.pdf" },
+    ],
+  },
+  {
+    parcial: "Parcial 2",
+    items: [
+      { code: "Act.07", title: "Road to hall of fame (Lab File Path traversal - simple case).",
+        page: "templates/road-to-hall-of-fame/act07-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act07 WAP.pdf" },
+      { code: "Act.08", title: "Road to hall of fame (Lab File Path traversal - traversal sequences blocked with absolute path bypass).",
+        page: "templates/road-to-hall-of-fame/act08-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act08 WAP.pdf" },
+      { code: "Act.09", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped non-recursively).",
+        page: "templates/road-to-hall-of-fame/act09-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act09 WAP.pdf" },
+      { code: "Act.10", title: "Road to hall of fame (Lab File Path traversal - traversal sequences stripped with superfluous url-decode).",
+        page: "templates/road-to-hall-of-fame/act10-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act10 WAP.pdf" },
+      { code: "Act.11", title: "Road to hall of fame (Lab File Path traversal - validation of start of path).",
+        page: "templates/road-to-hall-of-fame/act11-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act11 WAP.pdf" },
+      { code: "Act.12", title: "Road to hall of fame (Lab File Path traversal - validation of file extension with null byte bypass).",
+        page: "templates/road-to-hall-of-fame/act12-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act12 WAP.pdf" },
+      { code: "Act.13", title: "Red team report: pentesting My File Server 1.",
+        page: "templates/parcial-2/act13-P2.html", pdf: "assets/parcial-2/LARZ ACT13.pdf" },
+      { code: "PR02", title: "Blindando la información: gobernanza y cumplimiento.",
+        page: "templates/parcial-2/PR02-P2.html", pdf: "assets/parcial-2/RochaZarazúaLuisArturo-PR02.zip", fileLabel: "Descargar ZIP" },
+    ],
+  },
+  {
+    parcial: "Parcial 3",
+    items: [
+      { code: "Act.15", title: "La fotografía como testigo: extracción de metadatos GPS para geolocalización.",
+        page: "templates/parcial-3/act15-P3.html", pdf: "assets/parcial-3/LARZ ACT15.pdf" },
+      { code: "Act.16", title: "La verdad en los bits: adquisición forense con FTK Imager.",
+        page: "templates/parcial-3/act16-P3.html", pdf: "assets/parcial-3/LARZ ACT16.pdf" },
+      { code: "Act.17", title: "La memoria del crimen: extracción de evidencia de un volcado RAM.",
+        page: "templates/parcial-3/act17-P3.html", pdf: "assets/parcial-3/LARZ ACT17.pdf" },
+      { code: "Act.18", title: "La investigación forense: la huella digital de un cibercriminal.",
+        page: "templates/parcial-3/act18-P3.html", pdf: "assets/parcial-3/LARZ ACT18.pdf" },
+      { code: "Act.19", title: "Los primeros minutos cuentan: adquisición forense en escenas del crimen digital.",
+        page: "templates/parcial-3/act19-P3.html", pdf: "assets/parcial-3/LARZ ACT19.pdf" },
+      { code: "PR03", title: "Operación narcos.",
+        page: "templates/parcial-3/pr03-P3.html", pdf: "assets/parcial-3/LARZ PR03.pdf" },
+    ],
+  },
+];
+
+const ICON_VIEW = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON_PDF = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 3.5-3.5M12 14 8.5 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
+function renderIndex() {
+  const body = document.getElementById("indexBody");
+  const summary = document.getElementById("indexSummary");
+  let n = 0;
+
+  INDICE.forEach(group => {
+    const groupRow = document.createElement("tr");
+    groupRow.className = "group-row";
+    groupRow.innerHTML = `<th colspan="4" scope="colgroup">${group.parcial}</th>`;
+    body.appendChild(groupRow);
+
+    group.items.forEach(item => {
+      n++;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="col-num">${String(n).padStart(2, "0")}</td>
+        <td class="col-code">${item.code}</td>
+        <td>${item.title}</td>
+        <td>
+          <div class="index-links">
+            <a class="index-link" href="${encodeURI(item.page)}" target="_blank" rel="noopener">${ICON_VIEW} Ver actividad</a>
+            <a class="index-link" href="${encodeURI(item.pdf)}" target="_blank" rel="noopener" download>${ICON_PDF} ${item.fileLabel || "Descargar PDF"}</a>
+          </div>
+        </td>
+      `;
+      body.appendChild(tr);
+    });
+  });
+
+  summary.textContent = `Total: ${n} actividades y proyectos. La calificación final corresponde al promedio de los ${n} registros.`;
+}
+
+document.addEventListener("DOMContentLoaded", renderIndex);
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>
