@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACT-01 · Colonial Pipeline: ciberataque real e impacto empresarial — Portafolio</title>
+
+<!-- Aplica el tema guardado ANTES de pintar la página, para evitar parpadeo -->
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("portfolio-theme");
+      var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+
+<div class="statusbar" role="status" aria-label="Estado del sitio">
+  <div class="statusbar__inner">
+    <span class="statusbar__item"><span class="dot dot--live" aria-hidden="true"></span>ESTADO: EN LÍNEA</span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <span class="statusbar__item">ACCESO: PÚBLICO</span>
+    <span class="statusbar__sep" aria-hidden="true">·</span>
+    <span class="statusbar__item">SSL: <span data-ssl-check>VERIFICANDO…</span></span>
+  </div>
+</div>
+
+<nav class="activity-page__crumb">
+  <a href="../../index.html#parciales">&larr; Volver al portafolio</a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+    <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</nav>
+
+<header class="activity-header">
+  <div class="activity-header__tags">
+    <span class="tag">Parcial 1</span>
+    <span class="tag">ACT-01</span>
+  </div>
+  <h1>Análisis de un ciberataque real y su impacto empresarial: Colonial Pipeline</h1>
+  <div class="activity-header__meta">
+    <span><strong>Asignatura:</strong> CNO IV — Programación WAP</span>
+    <span><strong>Fecha de entrega:</strong> 14/08/2026</span>
+    <span><strong>Equipo 1:</strong> Santiago Isaac Gasca López, Andrea Morúa Bravo, Isaac Elihu Ríos de la Tejera, Luis Arturo Rocha Zarazúa, Miguel Ángel Salazar Martínez y Edgar Alejandro Valerio Sánchez</span>
+  </div>
+</header>
+
+<main class="activity-body">
+
+  <section id="objetivo">
+    <h2>Introducción</h2>
+    <p>
+      El presente reporte técnico tiene como objetivo analizar a profundidad el incidente de ciberseguridad sufrido por Colonial Pipeline en mayo de 2021, uno de los compromisos de infraestructura crítica más significativos en la historia reciente. Para lograr una comprensión integral del evento, este documento se estructura en cinco secciones fundamentales. En primer lugar, se establece un contexto general del ataque, delineando los antecedentes, el desarrollo de la intrusión y la respuesta inmediata de la organización. Posteriormente, se presenta una tabla técnica del ataque que desglosa de manera estructurada los vectores de compromiso, las vulnerabilidades explotadas y las fallas arquitectónicas que permitieron el avance del ransomware dentro de la red corporativa.
+    </p>
+    <p>
+      Más allá del análisis técnico, el reporte profundiza en las consecuencias del incidente mediante una evaluación del impacto, detallando cómo la paralización del sistema administrativo forzó el cierre de las operaciones físicas y desencadenó una crisis de suministro energético a nivel regional. Para dimensionar el alcance real de esta crisis, se incluye un apartado dedicado al cálculo del costo total del ciberataque, el cual contempla no solo el pago directo de la extorsión, sino también las pérdidas operativas, los costos de mitigación y las afectaciones económicas derivadas. Finalmente, el documento concluye con las lecciones aprendidas y recomendaciones, proporcionando directrices estratégicas, mejores prácticas de segmentación y políticas de gobernanza diseñadas para fortalecer la resiliencia de las organizaciones frente a las crecientes amenazas del panorama cibernético actual.
+    </p>
+  </section>
+
+  <section id="desarrollo">
+    <h2>Desarrollo</h2>
+
+    <h3>Línea del tiempo</h3>
+    <figure class="activity-figure">
+      <img src="../../assets/parcial-1/act01-1.jpg" alt="Línea de tiempo del ciberataque a Colonial Pipeline, desde el 2 de enero de 2021 hasta el 4 de septiembre de 2024">
+      <figcaption>Figura 1. Línea de tiempo del ciberataque a Colonial Pipeline</figcaption>
+    </figure>
+    <p>
+      <em>Nota.</em> Elaboración propia basada en datos de Brumfield (2021), CISA (2021), Colpipe (2021), Helman (2021), Kelly (2021), Lakshmanan (2021), PHMSA (2022), Threat (2024).
+    </p>
+
+    <h3>Contexto general</h3>
+    <p>
+      El ataque contra Colonial Pipeline ocurrió en el 7 de mayo de 2021 en Estados Unidos (CrowdStrike Threat Intelligence Team, 2021; U.S. Energy Information Administration EIA, 2021). La empresa, encargada de operar un sistema de 8,850 km que suministra el 45% del combustible de la Costa Este, decidió suspender sus operaciones de manera preventiva tras la intrusión en sus sistemas de TI para evitar riesgos mayores en la infraestructura física (EIA, 2021; CISA, 2023; Brumfield, 2021).
+    </p>
+    <p>
+      En cuanto a las condiciones previas de ciberseguridad, se identificó el uso de una cuenta VPN antigua cuyos datos de acceso fueron comprometidos (The Hacker News, 2021; U.S. Senate, 2021). Esta cuenta carecía de autenticación multifactorial (MFA), lo que permitió que una simple contraseña fuera suficiente para el acceso inicial (CISA, 2023; Pankov, 2021). Además, la arquitectura de la red evidenció una peligrosa convergencia entre los sistemas informáticos y los operativos, obligando a detener el transporte de combustible por temor a que el ransomware se propagara hacia funciones críticas (GAO, 2021; Brumfield, 2021; CISA, 2023).
+    </p>
+    <p>
+      Los factores que facilitaron el éxito del ataque incluyeron la debilidad en el acceso remoto por la falta de MFA y una deficiente gestión de cuentas inactivas, permitiendo que credenciales obsoletas permanecieran válidas (The Hacker News, 2021; U.S. Senate, 2021; CISA, 2023; Pankov, 2021). A esto se sumó una preparación insuficiente para escenarios de contingencia, lo que derivó en una sanción de 986,400 dólares por parte de la PHMSA debido a fallas en la gestión manual de las salas de control durante la crisis (PHMSA, 2023). Finalmente, el impacto fue magnificado por la alta criticidad estratégica de la empresa en el abastecimiento energético nacional, provocando repercusiones económicas y logísticas severas. (CrowdStrike Threat Intelligence Team, 2021; EIA, 2021).
+    </p>
+
+    <h3>Tabla técnica del ataque</h3>
+    <div class="activity-table-wrap">
+      <table class="activity-table">
+        <caption>Tabla 2. Análisis de técnica de ataque del ciberataque a Colonial Pipeline</caption>
+        <thead>
+          <tr><th scope="col">Elemento</th><th scope="col">Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Tipo de ataque</strong></td><td>Ransomware<br>Un ataque de ransomware contra Colonial Pipeline acaparó los titulares de todo el mundo con imágenes de largas filas de automóviles (Easterly y Fanning, 2023)<br>Los operadores de ransomware moderno no solo cifran datos y exigen rescates para descifrarlos, sino que también roban información como palanca para la extorsión. En el caso de Colonial Pipeline, los atacantes extrajeron aproximadamente 100GB de datos de la red corporativa (Pankov, 2021)</td></tr>
+          <tr><td><strong>Actor o grupo atacante</strong></td><td>DarkSide<br>El grupo DarkSide utiliza un modelo ransomware como servicio, proporcionando software e infraestructura relacionada a los socios que llevan a cabo el ataque. Uno de estos socios fue responsable de dirigir el ataque contra Colonial Pipeline (Pankov, 2021)</td></tr>
+          <tr><td><strong>Vector de entrada</strong></td><td>Acceso remoto (Credenciales VPN Vulneradas)<br>Paralizó la red del operador del oleoducto utilizando una contraseña comprometida de una cuenta de red privada virtual (VPN)<br>Lo que implicó obtener un acceso inicial a las redes ya desde el 29 de abril a través de dicha cuenta VPN (Lakshmanan, 2021)</td></tr>
+          <tr><td><strong>Vulnerabilidad explotada</strong></td><td>Falta de MFA y reutilización de contraseñas<br>El inicio de sesión de la VPN —que no contaba con protección de autenticación multifactor— estaba activo, pero sin uso en el momento del ataque (Lakshmanan, 2021)</td></tr>
+          <tr><td><strong>Etapas del ataque (MITRE ATT&amp;CK)</strong></td><td><ul><li>Acceso inicial: obteniendo un punto de apoyo inicial en las redes desde el 29 de abril a través de la cuenta VPN (Lakshmanan, 2021)</li><li>Exfiltración: los atacantes extrajeron aproximadamente 100GB de datos de la red corporativa. (Pankov, 2021)</li><li>Impacto: algunas computadoras estaban cifradas... DarkSide utiliza algoritmos de cifrado potentes, por lo que la restauración de datos sin la clave correcta es imposible. (Pankov, 2021)</li></ul></td></tr>
+          <tr><td><strong>Sistemas o servicios comprometidos</strong></td><td>Sistema de facturación y OT<br>Los empleados tuvieron desactivar algunos sistemas de información, en parte debido a que algunas computadoras estaban cifradas, y en parte para evitar que la infección se extendiera. (Pankov, 2021)<br>Desconectó de forma proactiva sistemas específicos y detuvo todas las operaciones del oleoducto<br>Es probable que la falta de visibilidad sobre el estado de seguridad de sus sistemas de tecnología operativa (OT) fuera lo que llevó a Colonial a detener sus operaciones en un primer momento (Brumfield, 2021)</td></tr>
+          <tr><td><strong>Duración del incidente</strong></td><td>5 días<br>El 7 de mayo de 2021, Colonial Pipeline fue víctima de una infección por ransomware (CrowdStrike Threat Intel Team, 2021)<br>Y restableció las operaciones en todo su sistema de oleoductos el 12 de mayo después de una infección por ransomware (Lakshmanan, 2021)</td></tr>
+          <tr><td><strong>Mecanismos de detección y respuesta</strong></td><td>Aislamiento de red, notificación al FBI y decomiso de servidores<br>Investigadores externos del incidente rápidamente descubrieron qué pasó y dónde estaban los datos robados, y se comunicaron con el FBI. Por su parte, la agencia se comunicó con el proveedor de servicios de Internet propietario del servidor que alojaba la información cargada y les pidió que la aislaran (Pankov, 2021)<br>Colonial recurrió a las autoridades federales y contrató a FireEye Mandiant para llevar a cabo una investigación de respuesta ante incidentes (Brumfield, 2021)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <em>Nota.</em> Elaboración propia a partir de información obtenida de Brumfield (2021), CrowdStrike Threat Intel Team (2021), Easterly y Fanning (2023), Lakshmanan (2021) y Pankov (2021).
+    </p>
+
+    <h3>Evaluación de Impacto (Modelo CIA)</h3>
+    <div class="activity-table-wrap">
+      <table class="activity-table">
+        <caption>Tabla 3. Análisis del impacto del ciberataque a Colonial Pipeline bajo la Tríada CID</caption>
+        <thead>
+          <tr><th scope="col">Principio</th><th scope="col">Descripción del Impacto</th><th scope="col">Evidencia del Caos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Confidencialidad</strong></td><td>Exfiltración y exposición de datos corporativos</td><td>Se exfiltraron aproximadamente 100 GB de datos corporativos antes del proceso de cifrado, los cuales fueron utilizados como mecanismo de doble extorsión (Nikolay Pankov, 2021; Threat, 2021). Posteriormente, el FBI logró que se aislara el servidor del proveedor de internet donde los atacantes alojaban los datos, mitigando parcialmente la exposición de la información (Nikolay Pankov, 2021).</td></tr>
+          <tr><td><strong>Integridad</strong></td><td>Cifrados maliciosos y alteración de los sistemas de TI</td><td>Múltiples equipos y sistemas de la red de TI (Tecnologías de la Información) fueron cifrados por el ransomware DarkSide, alterando y bloqueando el acceso a archivos operativos y al sistema de facturación (Brumfield, 2021; Nikolay Pankov, 2021). Los sistemas quedaron inoperables e inaccesibles, alterando de forma severa el entorno digital de la compañía</td></tr>
+          <tr><td><strong>Disponibilidad</strong></td><td>Paralización de infraestructura crítica y redes de OT</td><td>Colonial Pipeline apagó de forma preventiva sus redes de Tecnología Operativa (OT) para evitar la propagación de la infección, lo que interrumpió el transporte de 2.5 millones de barriles diarios de combustible (45% del suministro de la Costa Este) (Brumfield, 2021; Threat, 2021). Además, la incapacidad para restablecer el entorno de forma manual prolongó la inactividad, derivando en una propuesta de multa de casi $1 millón de dólares por parte del gobierno estadounidense (Lakshmanan, 2022).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <em>Nota.</em> Elaboración propia basada en datos de Brumfield (2021), Nikolay Pankov (2021), Lakshmanan (2022) y Threat (2021).
+    </p>
+
+    <h3>Cálculo del costo total del ciberataque</h3>
+    <p>
+      Para la cuantificación de las pérdidas y costos derivados del ciberataque se tomaron como base los indicadores económicos y financieros oficiales vigentes el 7 de mayo de 2021:
+    </p>
+    <ul>
+      <li>Tipo de Cambio Oficial (USD/MXN): $19.9223 MXN por dólar (BANXICO, 2021).</li>
+      <li>Precio del Barril de Petróleo: $64.96 USD por barril (FRED, 2021a).</li>
+      <li>Cotización de Bitcoin: $57,373.88 USD por unidad (FRED, 2021b).</li>
+    </ul>
+    <div class="activity-table-wrap">
+      <table class="activity-table">
+        <caption>Tabla 4. Estimación económica del costo total del ciberataque a Colonial Pipeline</caption>
+        <thead>
+          <tr><th scope="col">Tipo de costo</th><th scope="col">Descripción</th><th scope="col">Estimación (MXM)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pérdidas operativas</strong></td><td>Colonial Pipeline transporta 2,500 millones de barriles de petróleo al día. (Brumfield, 2021).<br>Según la nota hecha por Hacker News, Colonial quedo inhábil por 5 días.<br>"Nuestra coordinación con los actores gubernamentales fue oportuna, eficiente y eficaz, como demuestra nuestra capacidad para reiniciar rápidamente el oleoducto de forma segura cinco días después de ser atacados — tras operaciones manuales localizadas realizadas antes del reinicio oficial." (Lakshmanan, 2022).<br>Haciendo tres operaciones matemáticas podemos aproximar la perdida de dinero que se perdió en esos 5 días por el no envío de este producto.</td><td>Valor de Barril Petróleo en dólares × barriles vendidos al día = 64.96 × 2,500,000 = 162,400,000 dólares<br>162,400,000 dólares x 19.9223 pesos = 3,235,381,520 pesos en un día<br>3,235,381,520 pesos x 5 días = 16,176,907,600 pesos en 5 días inhábiles.</td></tr>
+          <tr><td><strong>Daños reputacionales</strong></td><td>Pérdida de la confianza pública y descontento social, al detener sus operaciones para evitar la propagación del malware, se interrumpió cerca del 45% del suministro de combustible de la Costa Este de EE. UU. Esto provocó compras de pánico, filas kilométricas en gasolineras y desabasto, exponiendo a la empresa ante la opinión pública como un eslabón frágil que afectó la vida cotidiana de millones de personas. (CISA,2023)</td><td>Aproximadamente de 15 a 30 millones de dólares<br>30,000,000 x 19.9223 pesos = 597,669,000 pesos</td></tr>
+          <tr><td><strong>Costos técnicos</strong></td><td>El 8 de junio de 2021, el CEO de Colonial Pipeline, Joseph Blount, fue citado a testificar bajo protesta de decir verdad ante el Comité de Seguridad Nacional y Asuntos Gubernamentales del Senado de EE. UU. Se detalló que, en un periodo de 5 años, Colonial Pipeline invirtió aproximadamente $200 millones de dólares en total en sus sistemas de TI. (Hrg, 2021)</td><td>200,000,000 dólares por 19.9223 pesos = 3,985,860,000 pesos</td></tr>
+          <tr><td><strong>Costos Legales / regulatorios</strong></td><td>La Administración de Seguridad de Oleoductos y Materiales Peligrosos (PHMSA) del Departamento de Transporte de EE. UU. ha propuesto una multa de 986,400 de dólares a Colonial Pipeline por violar las normativas federales de seguridad. (PHMSA, 2022)</td><td>986,400 dólares de multa x 19.9223 pesos = 18,894,309.32 pesos</td></tr>
+          <tr><td><strong>Pago de rescate o extorción</strong></td><td>El incidente también llevó a la empresa a pagar 4,4 millones de dólares en rescate al sindicato del cibercrimen para recuperar el acceso a su red informática, aunque el gobierno estadounidense logró recuperar una parte significativa de los fondos digitales pagados. Lakshmanan, R. (2021)<br>El Departamento de Justicia de EE. UU. anunció el lunes que ha recuperado 63,7 bitcoins (actualmente valorados en 2,3 millones de dólares) pagados por Colonial Pipeline a los extorsionadores de ransomware DarkSide el 8 de mayo. Lakshmanan, R. (2021)</td><td>4,400,000 dólares x 19.9223 pesos = 87,658,120 pesos para liberar el sistema<br>57,373.88 valor bitcoin en dólares x 63.7 bitcoins = 3,654,716.156 dólares recuperados por EU<br>3,654,716.156 dólares x 19.9223 pesos = 70,254,608.67 pesos dinero recuperado por los EU.<br>87,658,120 pesos pesos para liberar el sistema - 70,254,608.67 pesos recuperados por EU = 17,403,511.33 pesos perdidos por pago a ransomware.</td></tr>
+          <tr><td><strong>TOTAL ESTIMADO</strong></td><td>La suma de toda la perdida aproximadamente.</td><td>16,176,907,600 pesos en 5 días inhábiles + 18,894,309.32 pesos de multa + 17,403,511.33 pesos perdidos por pago a ransomware + 3,985,860,000 pesos en costo técnico + 597,669,000 pesos de reputación = 16,217,788,949.65 pesos aproximadamente</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <em>Nota.</em> Elaboración propia basada en datos macroeconómicos del Banco de México (BANXICO, 2021), la Reserva Federal de ST. Louis (FRED, 2021), CISA (2021), Hrg (2021), CSO Online (2021) y The Hacker News (2021, 2022).
+    </p>
+    <div class="activity-table-wrap">
+      <table class="activity-table">
+        <caption>Tabla 5. Estimación económica del costo total del ciberataque a Colonial Pipeline</caption>
+        <thead>
+          <tr><th scope="col">Concepto</th><th scope="col">Monto Estimado (USD)</th><th scope="col">Relación / Impacto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Presupuesto Anual de Ciberseguridad (<em>Sector Energético - Colonial</em>)</td><td>$4.0 - $6.0 MDP</td><td>Representa el ~12% de su gasto anual en TI.</td></tr>
+          <tr><td>Costo Total del Incidente (<em>En solo 5 días de paro</em>)</td><td>$30.4 MDP</td><td>6 veces el presupuesto anual de seguridad.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <em>Nota.</em> Elaboración propia basada en datos macroeconómicos del Banco de México (BANXICO, 2021), la Reserva Federal de ST. Louis (FRED, 2021), CISA (2021), Hrg (2021), CSO Online (2021) y The Hacker News (2021, 2022).
+    </p>
+
+    <h3>Lecciones aprendidas y recomendaciones</h3>
+    <p>
+      Las fallas técnicas críticas incluyeron la falta de segmentación entre las redes de Tecnologías de la Información (IT) y de la Operación (OT), las cuales se encontraban tan entrelazadas que un compromiso en la red corporativa amenazaba con colapsar los sistemas operativos (Brumfield, 2021). Asimismo, la empresa padecía una "ceguera técnica" por carecer de la tecnología necesaria para auditar y determinar el estado de seguridad de sus entornos de sistemas de control industrial (ICS), lo que impidió dimensionar con precisión el impacto real del ransomware (Brumfield, 2021).
+    </p>
+    <p>
+      En cuanto a las fallas humanas y de gestión, se evidenció un diseño deficiente en los procesos de negocio debido a que la interrupción en la distribución de combustible no provino de las tuberías físicas, sino del secuestro del sistema de facturación, sin el cual la empresa no pudo operar administrativamente (Pankov, 2021). Además, la decisión directiva de apagar los sistemas de manera preventiva reflejó una falla en la gestión de riesgos y una desconfianza generalizada en su propia postura de seguridad operativa (Brumfield, 2021).
+    </p>
+    <p>
+      Para mitigar y reducir estos daños, se habrían requerido buenas prácticas orientadas a elevar el riesgo cibernético al nivel de la junta directiva y los directores ejecutivos como una prioridad estratégica (Easterly, 2023). También fue clave mantener políticas de transparencia y aviso inmediato a agencias federales, lo que ayudó a aislar servidores con datos robados (Brumfield, 2021), junto con una arquitectura de segmentación estricta y planes de recuperación y respaldos continuamente probados (Brumfield, 2021).
+    </p>
+    <p>
+      Finalmente, las recomendaciones aplicables al contexto mexicano y latinoamericano exigen implementar una segmentación estricta mediante VLANs y Listas de Control de Acceso para evitar casos similares al sufrido por Pemex con DoppelPayme (Riquelme, 2019). Adicionalmente, resulta indispensable incrementar la contratación, formación y profesionalización de talento en ciberseguridad para sectores críticos, impulsando desde las universidades y programas técnicos las oportunidades para nuevos perfiles en áreas de respuesta a incidentes y protección de infraestructuras (Riquelme, 2026).
+    </p>
+  </section>
+
+  <section id="conclusion">
+    <h2>Conclusión</h2>
+    <p>
+      El ataque de ransomware a Colonial Pipeline marcó un punto de inflexión decisivo en la historia de la ciberseguridad industrial, demostrando que la vulnerabilidad de las infraestructuras críticas representa un riesgo inminente para la estabilidad económica y la seguridad nacional. Este incidente evidenció que no es necesario que un cibercriminal comprometa directamente los sistemas de control físico o Tecnología de Operaciones (TO) para paralizar una operación a gran escala; la infección de la red de Tecnologías de la Información (TI) y el posterior secuestro del sistema de facturación bastaron para forzar un cierre preventivo de toda la red de oleoductos. Esta disrupción operativa, agravada por una deficiente segmentación de redes y la falta de visibilidad en los entornos industriales, generó un impacto económico inmediato al interrumpir el suministro del 45 % de la gasolina consumida en la costa este de los Estados Unidos. Como resultado, se desataron compras de pánico, el precio del combustible se incrementó en un 4 % en la región y la empresa se vio acorralada a pagar un rescate de casi 5 millones de dólares en criptomonedas, mientras el gobierno federal se veía obligado a emitir exenciones de transporte de emergencia para mitigar la crisis.
+    </p>
+    <p>
+      Más allá de las pérdidas financieras y operativas, las fallas exhibidas por Colonial Pipeline sirvieron como un severo llamado de atención a nivel global que redefinió la percepción del riesgo cibernético. A raíz de este suceso, la ciberseguridad dejó de ser considerada un asunto puramente tecnológico para consolidarse como un pilar innegociable de la gobernanza corporativa que debe ser priorizado al más alto nivel directivo. El ataque actuó como un catalizador que aceleró la adopción de arquitecturas de confianza cero, la implementación de planes de continuidad de negocio más robustos y la creación de alianzas estratégicas de defensa conjunta entre el sector público y privado.
+    </p>
+  </section>
+
+  <section id="referencias">
+    <h2>Referencias bibliográficas</h2>
+    <ol class="activity-references">
+      <li>Brumfield, C. (2021, May 10). Colonial Pipeline shutdown highlights need for better OT cybersecurity practices. <em>CSO Online</em>. https://www.csoonline.com/article/570705/colonial-pipeline-shutdown-highlights-need-for-better-ot-cybersecurity-practices.html</li>
+      <li>Brumfieel, C. (10 de 05 de 2021). Colonial Pipeline shutdown highlights need for better OT cybersecurity practices. Obtenido de Colonial Pipeline shutdown highlights need for better OT cybersecurity practices: Colonial Pipeline shutdown highlights need for better OT cybersecurity practices</li>
+      <li>Easterly, J. (07 de 05 de 2023). The Attack on Colonial Pipeline: What We’ve Learned &amp; What We’ve Done Over the Past Two Years. Obtenido de The Attack on Colonial Pipeline: What We’ve Learned &amp; What We’ve Done Over the Past Two Years:</li>
+      <li>Enforcement Action Details: 32022026NOPV | Enforcement Data | PHMSA. (2022). Dot.Gov. https://primis.phmsa.dot.gov/enforcement-data/case/32022026NOPV</li>
+      <li>Helman, C. (2021, May 10). FBI: Colonial Pipeline Hacked By ‘Apolitical’ Group DarkSide. <em>Forbes</em>. https://www.forbes.com/sites/christopherhelman/2021/05/10/fbi-colonial-pipeline-hacked-by-apolitical-group-darkside/?sh=20ffb0134418</li>
+      <li>Hrg, S. (2021). THREATS TO CRITICAL INFRASTRUCTURE: EXAMINING THE COLONIAL PIPELINE CYBERATTACK HEARING BEFORE THE COMMITTEE ON HOMELAND SECURITY AND GOVERNMENTAL AFFAIRS UNITED STATES SENATE ONE HUNDRED SIXTEENTH CONGRESS FIRST SESSION. https://www.govinfo.gov/content/pkg/CHRG-117shrg46569/pdf/CHRG-117shrg46569.pdf</li>
+      <li>Kelly, M. L. (2021, June 3). The Colonial Pipeline CEO Explains The Decision To Pay Hackers A $4.4 Million Ransom. <em>NPR</em>. https://www.npr.org/2021/06/03/1003020300/colonial-pipeline-ceo-explains-the-decision-to-pay-hackers-4-4-million-ransom</li>
+      <li>https://x.com/Colpipe. (2021, May 15). Colonial Pipeline (@Colpipe) en X. <em>X (Formerly Twitter)</em>. https://x.com/Colpipe/status/1393529174598504454?s=46</li>
+      <li>Lakshmanan, R.. (2021, June 7). The Hacker News. <em>The Hacker News</em>. https://thehackernews.com/2021/06/hackers-breached-colonial-pipeline.html</li>
+      <li>Lakshmanan, R. (2022, May 10). The Hacker News. <em>The Hacker News</em>. https://thehackernews.com/2022/05/us-proposes-1-million-fine-on-colonial.html</li>
+      <li>Nikolay Pankov. (2021, May 17). El ataque de ransomware a Colonial Pipeline. <em>Blog Oficial de Kaspersky; Kaspersky</em>. https://latam.kaspersky.com/blog/pipeline-ransomware-mitigation/21893/</li>
+      <li>Pankov, N. (17 de 05 de 2021). El ataque de ransomware a Colonial Pipeline. Obtenido de El ataque de ransomware a Colonial Pipeline:</li>
+      <li>Riquelme, R. (14 de 11 de 2019). Hackeo a Pemex puede considerarse como un delito de extorsión. Obtenido de Hackeo a Pemex puede considerarse como un delito de extorsión: https://www.eleconomista.com.mx/tecnologia/Hackeo-a-Pemex-puede-considerarse-como-un-delito-de-extorsion-20191113-0095.html</li>
+      <li>Riquelme, R. (15 de 06 de 2026). Pese a déficit, trabajadores de ciberseguridad en América Latina voltean a Estados Unidos. Obtenido de Pese a déficit, trabajadores de ciberseguridad en América Latina voltean a Estados Unidos: https://www.eleconomista.com.mx/tecnologia/pese-deficit-trabajadores-ciberseguridad-america-latina-voltean-estados-unidos-20260615-818599.html</li>
+      <li>The Attack on Colonial Pipeline: What We’ve Learned &amp; What We’ve Done Over the Past Two Years | CISA. (2023, May 7). <em>Cybersecurity and Infrastructure Security Agency CISA</em>. https://www.cisa.gov/news-events/news/attack-colonial-pipeline-what-weve-learned-what-weve-done-over-past-two-years</li>
+      <li>Threat, C. (2024). How Ransomware Adversaries Reacted to the DarkSide Attack. In <em>Crowdstrike.com</em>. https://www.crowdstrike.com/en-us/blog/how-ransomware-adversaries-reacted-to-the-darkside-pipeline-attack/</li>
+    </ol>
+  </section>
+
+</main>
+
+<div class="activity-download">
+  <a class="btn btn--pdf" href="../../assets/parcial-1/Equipo1-act01.pdf" download>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Descargar PDF
+  </a>
+  <p class="activity-download__note">Documento entregable en formato PDF.</p>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="footer-brand">
+      <span class="brand__mark" aria-hidden="true">◈</span>
+      <span data-student-name>Luis Arturo Rocha Zarazúa</span>
+    </div>
+    <nav class="footer-nav">
+      <a href="../../index.html#inicio">Inicio</a>
+      <a href="../../index.html#parciales">Parciales</a>
+      <a href="../../index.html#contacto">Contacto</a>
+    </nav>
+    <p class="footer-copy">© <span data-current-year>2026</span> — Portafolio académico. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>
