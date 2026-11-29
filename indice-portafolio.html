@@ -235,6 +235,7 @@
    - page: página HTML de la actividad
    - pdf:  archivo de evidencia (los espacios y acentos se codifican automáticamente)
    - fileLabel: texto del botón de descarga (opcional; por defecto "Descargar PDF")
+   - extra: descargas adicionales (opcional), ej. [{ href: "...", label: "..." }]
    ========================================================================== */
 const INDICE = [
   {
@@ -266,7 +267,8 @@ const INDICE = [
       { code: "Act.12", title: "Road to hall of fame (Lab File Path traversal - validation of file extension with null byte bypass).",
         page: "templates/road-to-hall-of-fame/act12-P2.html", pdf: "assets/road-to-hall-of-fame/LARZ Act12 WAP.pdf" },
       { code: "Act.13", title: "Red team report: pentesting My File Server 1.",
-        page: "templates/parcial-2/act13-P2.html", pdf: "assets/parcial-2/LARZ ACT13.pdf" },
+        page: "templates/parcial-2/act13-P2.html", pdf: "assets/parcial-2/LARZ ACT13.pdf",
+        extra: [{ href: "assets/parcial-2/LARZ ACT13 PC.pdf", label: "Descargar presentación" }] },
       { code: "PR02", title: "Blindando la información: gobernanza y cumplimiento.",
         page: "templates/parcial-2/PR02-P2.html", pdf: "assets/parcial-2/RochaZarazúaLuisArturo-PR02.zip", fileLabel: "Descargar ZIP" },
     ],
@@ -315,6 +317,7 @@ function renderIndex() {
           <div class="index-links">
             <a class="index-link" href="${encodeURI(item.page)}" target="_blank" rel="noopener">${ICON_VIEW} Ver actividad</a>
             <a class="index-link" href="${encodeURI(item.pdf)}" target="_blank" rel="noopener" download>${ICON_PDF} ${item.fileLabel || "Descargar PDF"}</a>
+            ${(item.extra || []).map(x => `<a class="index-link" href="${encodeURI(x.href)}" target="_blank" rel="noopener" download>${ICON_PDF} ${x.label}</a>`).join("")}
           </div>
         </td>
       `;
